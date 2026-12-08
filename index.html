@@ -17,7 +17,7 @@
 <script>
 (()=>{'use strict';const O='#fe5b1e',W='#f0f0f0',K='#080808';const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;let paused=reduced;const $=s=>document.querySelector(s);const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 // Embedded property and automotive footage, shared across both placements.
-const propertyURL='./assets/property.mp4',autoURL='./assets/automobile.mp4';
+const propertyURL='./property.mp4',autoURL='./automobile.mp4';
 const heroVideo=$('#heroProperty'),estateVideo=$('#estateProperty'),heroAuto=$('#heroAuto'),mobilityAuto=$('#mobilityAuto');
 const media=[{el:heroVideo,kind:'estate',hero:true,visible:false},{el:estateVideo,kind:'estate',visible:false},{el:heroAuto,kind:'auto',hero:true,visible:false},{el:mobilityAuto,kind:'auto',visible:false}];
 media.forEach(m=>{m.el.muted=true;m.el.defaultMuted=true;m.el.src=m.kind==='estate'?propertyURL:autoURL;});
