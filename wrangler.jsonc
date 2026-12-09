@@ -1,0 +1,13 @@
+{
+  "name": "smartservemedia-in",
+  "compatibility_date": "2026-12-08",
+  "main": "worker.js",
+  "keep_vars": true,
+  "assets": {
+    "directory": ".",
+    "binding": "ASSETS"
+  },
+  "observability": {
+    "enabled": true
+  }
+}
