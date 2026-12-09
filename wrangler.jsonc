@@ -9,5 +9,14 @@
   },
   "observability": {
     "enabled": true
-  }
+  },
+  "send_email": [
+    {
+      "name": "LEAD_EMAIL",
+      "destination_address": "smartservemedia@gmail.com",
+      "allowed_sender_addresses": [
+        "contact@smartservemedia.in"
+      ]
+    }
+  ]
 }
