@@ -24,6 +24,19 @@ export default {async fetch(request,env) {
     const r=await fetch(env.GOOGLE_ENQUIRY_URL.trim(),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...data,secret:env.SSM_ENQUIRY_SECRET}),redirect:'follow',signal:AbortSignal.timeout(25000)});
     const result=await r.json();
     if(!r.ok||result.ok!==true)return json({ok:false},502);
-    return json({ok:true,reference:data.reference,emailSent:result.emailSent===true,duplicate:result.duplicate===true});
+    let emailSent=false;
+    if(result.duplicate!==true){
+      try {
+        await env.LEAD_EMAIL.send({
+          from:{email:'contact@smartservemedia.in',name:'Smart Serve Media'},
+          to:'smartservemedia@gmail.com',
+          replyTo:data.email,
+          subject:'New website enquiry | SSM | '+data.reference.slice(0,8),
+          text:['New Smart Serve Media website enquiry','', 'Name: '+data.name,'Email: '+data.email,'Business: '+data.business,'Industry: '+data.industry,'Goals: '+data.goal,'Reference: '+data.reference,'','Lead recorded in your private Google Sheet.'].join('\n')
+        });
+        emailSent=true;
+      } catch(error) {console.error('Lead notification failed',error?.code||'SEND_FAILED');}
+    }
+    return json({ok:true,reference:data.reference,emailSent,duplicate:result.duplicate===true});
   }catch{return json({ok:false},502);}
 }};
